@@ -1,8 +1,3 @@
-# Todo:
-# -> assemble hub-and-spoke Hierarchical StateGraph matching Figure 3.3
-# -> connect specialist workers back to central Supervisor Agent via fixed edges
-# -> support bounded re-delegation edge from Synthesizer back to Supervisor Agent
-
 from langgraph.graph import END, START, StateGraph
 
 from src.nodes.doc_node import doc_node
@@ -41,7 +36,7 @@ def route_from_synthesizer(state: AgentState) -> str:
 # Purpose : Build and compile the hub-and-spoke Hierarchical Agentic RAG graph
 # Input   : none
 # Output  : compiled LangGraph runnable
-# Why/Note: Workers always report back to Supervisor Agent per Figure 3.3 Manager Pattern
+# Why/Note: Workers always report back to Supervisor Agent
 def build_hierarchical_workflow():
     """Compile the LangGraph StateGraph for ASMI Hierarchical Architecture."""
     graph = StateGraph(AgentState)
